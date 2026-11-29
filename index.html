@@ -6,23 +6,23 @@
     <title>Rex Lorenzo · Projects, Games & Experiments</title>
     <meta
       name="description"
-      content="Rex Lorenzo's projects and experiments exploring what AI tools and agents can do, including an AI-powered 2048 solver and a portfolio of twenty years of software."
+      content="Rex Lorenzo's projects and experiments exploring what AI tools and agents can do, including instant room polls, a 2048 solver with an AI coach, a celebrity guessing game, and a daily local news brief."
     />
     <meta name="author" content="Rex Lorenzo" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf8f4" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15130f" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fdf7f3" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15110e" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <!--
       CSP note: pagead2.googlesyndication.com (AdSense loader) cannot be
       pinned by hash/SRI, it is a self-updating remote script by design.
       script-src/style-src need 'unsafe-inline' for the inline theme-flash
-      script below, the inline <style> block, and the Google Fonts <link>'s
-      onload handler further down; frame-ancestors is not set here because
+      script below and the inline <style> block. *.adtrafficquality.google is
+      AdSense's traffic-quality check. frame-ancestors is not set here because
       browsers ignore it in a meta CSP (needs an HTTP header).
     -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.google.com"
+      content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.google.com https://*.adtrafficquality.google"
     />
 
     <!-- Favicon set, shared with rlorenzo.github.io/portfolio for one identity. -->
@@ -39,7 +39,10 @@
     <script>
       (function () {
         var de = document.documentElement;
-        var theme = localStorage.getItem("theme");
+        var theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (e) {}
         if (
           theme === "dark" ||
           (!theme && window.matchMedia("(prefers-color-scheme: dark)").matches)
@@ -64,22 +67,20 @@
       crossorigin="anonymous"
     ></script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400;12..96,75..100,500;12..96,75..100,600;12..96,75..100,700&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400;12..96,75..100,500;12..96,75..100,600;12..96,75..100,700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
+    <!-- Bricolage Grotesque is self-hosted (same file as the portfolio), so
+         there is no third-party font origin. -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/bricolage-grotesque-latin.woff2" />
 
     <style>
+      @font-face {
+        font-family: "Bricolage Grotesque";
+        src: url("/assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+        font-weight: 400 700;
+        font-stretch: 75% 100%;
+        font-style: normal;
+        font-display: swap;
+      }
+
       /* ── Tokens (shared with rlorenzo.github.io/portfolio) ───────────── */
       :root {
         --brand: oklch(53% 0.14 50);
@@ -165,9 +166,6 @@
         line-height: 1.6;
         min-height: 100vh;
         -webkit-font-smoothing: antialiased;
-        transition:
-          background-color var(--t-normal) var(--ease),
-          color var(--t-normal) var(--ease);
       }
 
       ::selection {
@@ -200,9 +198,7 @@
         z-index: 50;
         background: var(--paper);
         border-bottom: 1px solid transparent;
-        transition:
-          border-color var(--t-normal) var(--ease),
-          background-color var(--t-normal) var(--ease);
+        transition: border-color var(--t-normal) var(--ease);
       }
 
       .site-header.scrolled {
@@ -245,6 +241,7 @@
         font-variation-settings: "opsz" 14, "wdth" 100;
         letter-spacing: -0.01em;
         color: var(--ink);
+        position: relative;
         opacity: 0;
         visibility: hidden;
         transform: translateY(-4px);
@@ -266,6 +263,13 @@
           visibility 0s linear 0s;
       }
 
+      /* 44px hit area on a text link without changing its box. */
+      .site-header__wordmark::after {
+        content: "";
+        position: absolute;
+        inset: -0.625rem 0;
+      }
+
       .site-header__wordmark:hover {
         color: var(--brand);
       }
@@ -277,7 +281,7 @@
         justify-content: center;
         width: 44px;
         height: 44px;
-        border-radius: 6px;
+        border-radius: 4px;
         color: var(--ink-soft);
         transition:
           color 220ms var(--ease),
@@ -426,33 +430,10 @@
       .projects {
         background: var(--paper-soft);
         padding-block: clamp(4rem, 9vh, 6.5rem);
-        transition: background-color var(--t-normal) var(--ease);
       }
 
       .projects__header {
         margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
-      }
-
-      .chapter {
-        display: inline-flex;
-        align-items: center;
-        gap: clamp(0.625rem, 1.25vw, 0.9rem);
-        margin-bottom: clamp(0.75rem, 1.25vw, 1.25rem);
-        font-size: 0.75rem;
-        font-weight: 600;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        line-height: 1;
-        color: var(--brand);
-      }
-
-      .chapter::after {
-        content: "";
-        display: inline-block;
-        width: clamp(1.75rem, 4vw, 3rem);
-        height: 1px;
-        background: currentColor;
-        opacity: 0.55;
       }
 
       .projects__heading {
@@ -494,17 +475,20 @@
         }
       }
 
-      .projects__row:hover {
-        background-color: color-mix(in oklch, var(--brand) 5%, transparent);
-      }
+      /* Gated so a tapped row does not keep its hover state on touch. */
+      @media (hover: hover) {
+        .projects__row:hover {
+          background-color: color-mix(in oklch, var(--brand) 4%, transparent);
+        }
 
-      .projects__row:hover .projects__arrow {
-        opacity: 1;
-        transform: translateX(0);
-      }
+        .projects__row:hover .projects__arrow {
+          opacity: 1;
+          transform: translateX(0);
+        }
 
-      .projects__row:hover .projects__link {
-        color: var(--brand);
+        .projects__row:hover .projects__link {
+          color: var(--brand);
+        }
       }
 
       .projects__left {
@@ -641,9 +625,6 @@
         padding-top: clamp(1.5rem, 3vw, 2rem);
         padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
         border-top: 1px solid var(--rule);
-        transition:
-          background-color var(--t-normal) var(--ease),
-          border-color var(--t-normal) var(--ease);
       }
 
       .site-footer__row {
@@ -681,6 +662,12 @@
          can animate the reveal, so no-JS / reduced-motion render it statically. */
       .sig-anim .signature__pen {
         stroke-dashoffset: 1;
+      }
+
+      @media print {
+        .sig-anim .signature__pen {
+          stroke-dashoffset: 0;
+        }
       }
 
       .site-footer__copy {
@@ -781,7 +768,6 @@
           class="theme-toggle"
           type="button"
           aria-label="Switch to dark theme"
-          aria-pressed="false"
         >
           <svg
             id="theme-icon-light"
@@ -858,18 +844,17 @@
       <section class="projects" aria-labelledby="projects-heading">
         <div class="shell">
           <header class="projects__header">
-            <p class="chapter">Selected work</p>
             <h2 class="projects__heading" id="projects-heading">Projects &amp; experiments</h2>
           </header>
 
           <p class="projects__eyebrow">Try it now</p>
-          <ol class="projects__list" aria-label="Live projects and games">
+          <ol role="list" class="projects__list" aria-label="Live projects and games">
             <li class="projects__row">
               <div class="projects__left">
                 <h3 class="projects__title">
                   <a class="projects__link" href="https://showhands.rexlorenzo.com" target="_blank" rel="noopener">
                     <span class="projects__name">Show of Hands</span>
-                    <span class="projects__arrow" aria-hidden="true">&rarr;</span>
+                    <span class="projects__arrow" aria-hidden="true">&#8599;</span>
                   </a>
                 </h3>
                 <p class="projects__tech">
@@ -905,9 +890,28 @@
             <li class="projects__row">
               <div class="projects__left">
                 <h3 class="projects__title">
+                  <a class="projects__link" href="https://spotthestar.rexlorenzo.com" target="_blank" rel="noopener">
+                    <span class="projects__name">Spot the Star</span>
+                    <span class="projects__arrow" aria-hidden="true">&#8599;</span>
+                  </a>
+                </h3>
+                <p class="projects__tech">
+                  SvelteKit <span aria-hidden="true">·</span> TypeScript <span aria-hidden="true">·</span> PocketBase
+                </p>
+              </div>
+              <p class="projects__description">
+                Guess Who played with celebrities, for two players over the web.
+                Share an invite code and the board updates in real time as you
+                each narrow it down. No accounts.
+              </p>
+            </li>
+
+            <li class="projects__row">
+              <div class="projects__left">
+                <h3 class="projects__title">
                   <a class="projects__link" href="https://chinovalley.today" target="_blank" rel="noopener">
                     <span class="projects__name">Chino Valley Today</span>
-                    <span class="projects__arrow" aria-hidden="true">&rarr;</span>
+                    <span class="projects__arrow" aria-hidden="true">&#8599;</span>
                   </a>
                 </h3>
                 <p class="projects__tech">
@@ -926,7 +930,7 @@
                 <h3 class="projects__title">
                   <a class="projects__link" href="https://rushcall.rexlorenzo.com" target="_blank" rel="noopener">
                     <span class="projects__name">Rush Call</span>
-                    <span class="projects__arrow" aria-hidden="true">&rarr;</span>
+                    <span class="projects__arrow" aria-hidden="true">&#8599;</span>
                   </a>
                 </h3>
                 <p class="projects__tech">
@@ -943,12 +947,12 @@
           </ol>
 
           <p class="projects__eyebrow">More</p>
-          <ol class="projects__list projects__list--compact" aria-label="More about Rex">
+          <ol role="list" class="projects__list projects__list--compact" aria-label="More about Rex">
             <li class="projects__row projects__row--compact">
               <h3 class="projects__title projects__title--compact">
                 <a class="projects__link" href="https://portfolio.rexlorenzo.com" target="_blank" rel="noopener">
                   <span class="projects__name">Portfolio</span>
-                  <span class="projects__arrow" aria-hidden="true">&rarr;</span>
+                  <span class="projects__arrow" aria-hidden="true">&#8599;</span>
                 </a>
               </h3>
               <p class="projects__tech projects__tech--compact">
@@ -980,7 +984,7 @@
               <h3 class="projects__title projects__title--compact">
                 <a class="projects__link" href="https://shop.rexlorenzo.com" target="_blank" rel="noopener">
                   <span class="projects__name">Rex Renders</span>
-                  <span class="projects__arrow" aria-hidden="true">&rarr;</span>
+                  <span class="projects__arrow" aria-hidden="true">&#8599;</span>
                 </a>
               </h3>
               <p class="projects__tech projects__tech--compact">
@@ -1026,22 +1030,44 @@
         var header = document.getElementById("site-header");
         var toggle = document.getElementById("theme-toggle");
 
-        // Reflect the active theme on the toggle's accessible state.
-        function syncToggle() {
+        // Resolved sRGB values of --paper, matching the theme-color metas.
+        var THEME_COLORS = { light: "#fdf7f3", dark: "#15110e" };
+        var metas = document.querySelectorAll('meta[name="theme-color"]');
+
+        // Reflect the active theme on the toggle's label and the browser chrome.
+        // The metas follow the OS by media query; a manual choice overrides both.
+        function syncTheme() {
           var isDark = root.classList.contains("dark");
-          toggle.setAttribute("aria-pressed", String(isDark));
           toggle.setAttribute(
             "aria-label",
             isDark ? "Switch to light theme" : "Switch to dark theme"
           );
+          metas.forEach(function (m) {
+            m.setAttribute("content", THEME_COLORS[isDark ? "dark" : "light"]);
+          });
         }
-        syncToggle();
+        syncTheme();
 
         toggle.addEventListener("click", function () {
           var isDark = root.classList.toggle("dark");
-          localStorage.setItem("theme", isDark ? "dark" : "light");
-          syncToggle();
+          syncTheme();
+          try {
+            localStorage.setItem("theme", isDark ? "dark" : "light");
+          } catch (e) {}
         });
+
+        // Follow live OS theme changes until the visitor makes an explicit choice.
+        window
+          .matchMedia("(prefers-color-scheme: dark)")
+          .addEventListener("change", function (e) {
+            var stored = null;
+            try {
+              stored = localStorage.getItem("theme");
+            } catch (err) {}
+            if (stored) return;
+            root.classList.toggle("dark", e.matches);
+            syncTheme();
+          });
 
         // Hairline under the header once the page has scrolled past the hero top.
         var scrolled = false;

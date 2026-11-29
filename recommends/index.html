@@ -9,20 +9,20 @@
       content="Services Rex Lorenzo actually pays for and recommends, with referral links he is upfront about: AI code review, cloud hosting, investing, and receipt rewards."
     />
     <meta name="author" content="Rex Lorenzo" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf8f4" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15130f" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fdf7f3" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15110e" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <!--
       CSP note: pagead2.googlesyndication.com (AdSense loader) cannot be
       pinned by hash/SRI, it is a self-updating remote script by design.
       script-src/style-src need 'unsafe-inline' for the inline theme-flash
-      script below, the inline <style> block, and the Google Fonts <link>'s
-      onload handler further down; frame-ancestors is not set here because
+      script below and the inline <style> block. *.adtrafficquality.google is
+      AdSense's traffic-quality check. frame-ancestors is not set here because
       browsers ignore it in a meta CSP (needs an HTTP header).
     -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.google.com"
+      content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.googleadservices.com https://*.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.google.com https://*.adtrafficquality.google"
     />
 
     <!-- Favicon set, shared with rlorenzo.github.io/portfolio for one identity. -->
@@ -39,7 +39,10 @@
     <script>
       (function () {
         var de = document.documentElement;
-        var theme = localStorage.getItem("theme");
+        var theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (e) {}
         if (
           theme === "dark" ||
           (!theme && window.matchMedia("(prefers-color-scheme: dark)").matches)
@@ -64,22 +67,20 @@
       crossorigin="anonymous"
     ></script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400;12..96,75..100,500;12..96,75..100,600;12..96,75..100,700&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400;12..96,75..100,500;12..96,75..100,600;12..96,75..100,700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
+    <!-- Bricolage Grotesque is self-hosted (same file as the portfolio), so
+         there is no third-party font origin. -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/bricolage-grotesque-latin.woff2" />
 
     <style>
+      @font-face {
+        font-family: "Bricolage Grotesque";
+        src: url("/assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+        font-weight: 400 700;
+        font-stretch: 75% 100%;
+        font-style: normal;
+        font-display: swap;
+      }
+
       /* ── Tokens (shared with rlorenzo.github.io/portfolio) ───────────── */
       :root {
         --brand: oklch(53% 0.14 50);
@@ -165,9 +166,6 @@
         line-height: 1.6;
         min-height: 100vh;
         -webkit-font-smoothing: antialiased;
-        transition:
-          background-color var(--t-normal) var(--ease),
-          color var(--t-normal) var(--ease);
       }
 
       ::selection {
@@ -200,9 +198,7 @@
         z-index: 50;
         background: var(--paper);
         border-bottom: 1px solid transparent;
-        transition:
-          border-color var(--t-normal) var(--ease),
-          background-color var(--t-normal) var(--ease);
+        transition: border-color var(--t-normal) var(--ease);
       }
 
       .site-header.scrolled {
@@ -245,6 +241,7 @@
         font-variation-settings: "opsz" 14, "wdth" 100;
         letter-spacing: -0.01em;
         color: var(--ink);
+        position: relative;
         /* Subpage: the wordmark is the identity and the way home, so it shows
            from the top. The index defers it until scroll because the hero
            already states the name. */
@@ -254,15 +251,12 @@
         transition: color 220ms var(--ease);
       }
 
-      .site-header.scrolled .site-header__wordmark {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-        transition:
-          color 220ms var(--ease),
-          opacity var(--t-normal) var(--ease),
-          transform var(--t-normal) var(--ease),
-          visibility 0s linear 0s;
+      /* 44px hit area on a text link without changing its box. */
+      .site-header__wordmark::after,
+      .rec-name::after {
+        content: "";
+        position: absolute;
+        inset: -0.625rem 0;
       }
 
       .site-header__wordmark:hover {
@@ -276,7 +270,7 @@
         justify-content: center;
         width: 44px;
         height: 44px;
-        border-radius: 6px;
+        border-radius: 4px;
         color: var(--ink-soft);
         transition:
           color 220ms var(--ease),
@@ -372,7 +366,6 @@
       .rec {
         background: var(--paper-soft);
         padding-block: clamp(3.5rem, 8vh, 6rem);
-        transition: background-color var(--t-normal) var(--ease);
       }
 
       .rec-list {
@@ -411,6 +404,7 @@
       }
 
       .rec-name {
+        position: relative;
         display: inline-flex;
         align-items: baseline;
         gap: 0.45rem;
@@ -475,9 +469,6 @@
         text-transform: uppercase;
         line-height: 1;
         white-space: nowrap;
-        transition:
-          background-color var(--t-normal) var(--ease),
-          color var(--t-normal) var(--ease);
       }
 
       .rec-badge::before {
@@ -551,7 +542,7 @@
         min-height: 44px;
         padding: 0.55rem 1.15rem;
         border: 1px solid var(--rule);
-        border-radius: 6px;
+        border-radius: 4px;
         background: var(--paper);
         color: var(--ink);
         font-size: 0.9375rem;
@@ -597,9 +588,6 @@
         padding-top: clamp(1.5rem, 3vw, 2rem);
         padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
         border-top: 1px solid var(--rule);
-        transition:
-          background-color var(--t-normal) var(--ease),
-          border-color var(--t-normal) var(--ease);
       }
 
       .site-footer__row {
@@ -637,6 +625,12 @@
          can animate the reveal, so no-JS / reduced-motion render it statically. */
       .sig-anim .signature__pen {
         stroke-dashoffset: 1;
+      }
+
+      @media print {
+        .sig-anim .signature__pen {
+          stroke-dashoffset: 0;
+        }
       }
 
       .site-footer__copy {
@@ -733,7 +727,6 @@
           class="theme-toggle"
           type="button"
           aria-label="Switch to dark theme"
-          aria-pressed="false"
         >
           <svg
             id="theme-icon-light"
@@ -795,7 +788,7 @@
       <section class="rec" aria-labelledby="rec-heading">
         <div class="shell">
           <h2 id="rec-heading" class="visually-hidden">Recommended services</h2>
-          <ul class="rec-list">
+          <ul class="rec-list" role="list">
             <li class="rec-row">
               <div class="rec-row__main">
                 <a
@@ -995,22 +988,44 @@
         var header = document.getElementById("site-header");
         var toggle = document.getElementById("theme-toggle");
 
-        // Reflect the active theme on the toggle's accessible state.
-        function syncToggle() {
+        // Resolved sRGB values of --paper, matching the theme-color metas.
+        var THEME_COLORS = { light: "#fdf7f3", dark: "#15110e" };
+        var metas = document.querySelectorAll('meta[name="theme-color"]');
+
+        // Reflect the active theme on the toggle's label and the browser chrome.
+        // The metas follow the OS by media query; a manual choice overrides both.
+        function syncTheme() {
           var isDark = root.classList.contains("dark");
-          toggle.setAttribute("aria-pressed", String(isDark));
           toggle.setAttribute(
             "aria-label",
             isDark ? "Switch to light theme" : "Switch to dark theme"
           );
+          metas.forEach(function (m) {
+            m.setAttribute("content", THEME_COLORS[isDark ? "dark" : "light"]);
+          });
         }
-        syncToggle();
+        syncTheme();
 
         toggle.addEventListener("click", function () {
           var isDark = root.classList.toggle("dark");
-          localStorage.setItem("theme", isDark ? "dark" : "light");
-          syncToggle();
+          syncTheme();
+          try {
+            localStorage.setItem("theme", isDark ? "dark" : "light");
+          } catch (e) {}
         });
+
+        // Follow live OS theme changes until the visitor makes an explicit choice.
+        window
+          .matchMedia("(prefers-color-scheme: dark)")
+          .addEventListener("change", function (e) {
+            var stored = null;
+            try {
+              stored = localStorage.getItem("theme");
+            } catch (err) {}
+            if (stored) return;
+            root.classList.toggle("dark", e.matches);
+            syncTheme();
+          });
 
         // Hairline under the header once the page has scrolled past the hero top.
         var scrolled = false;
