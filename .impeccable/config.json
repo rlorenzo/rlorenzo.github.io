@@ -1,0 +1,29 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": ["index.html", "recommends/index.html"],
+        "createdAt": "2026-11-29T20:30:00.000Z",
+        "reason": "Claude triage: hairline-divider rows and padded sections; inset lives on the rows (padding-block 24px rendered) and on .shell. Detector misreads child-carried inset. Same ignore as the portfolio."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": ["index.html", "recommends/index.html"],
+        "createdAt": "2026-11-29T20:30:00.000Z",
+        "reason": "--paper is the documented DESIGN.md page background, shared with the portfolio (user confirmed there)."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": ["recommends/index.html"],
+        "createdAt": "2026-11-29T20:30:00.000Z",
+        "reason": "Claude triage: the h1 size lives on the inner .hero-name__primary span (44px to 80px); the detector reads the reset h1."
+      }
+    ]
+  }
+}

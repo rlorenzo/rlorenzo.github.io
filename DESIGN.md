@@ -28,8 +28,9 @@ typography:
     fontWeight: 600
     lineHeight: 1.0
 rounded:
+  focus: "2px"
   control: "4px"
-  card: "0.5rem"
+  pill: "999px"
 spacing:
   transitionFast: "0.15s"
   transitionNormal: "0.3s"
@@ -42,7 +43,7 @@ spacing:
 
 > **This page shares the portfolio's design system.** The canonical source is
 > `rlorenzo.github.io/portfolio`'s own DESIGN.md. This file records how that system
-> is applied to the single self-contained `index.html` at the site root. When the
+> is applied to the self-contained pages at the site root. When the
 > portfolio's tokens change, update them here too so the two surfaces stay in sync.
 
 ## 1. Overview
@@ -59,8 +60,13 @@ rather than a resume.
 **Key characteristics:**
 
 - Brand register. The page IS the product.
-- Single self-contained HTML file with inline critical CSS. No build step; right
-  for a tiny static root page on GitHub Pages (deployed with `path: .`).
+- Two self-contained HTML pages (`index.html`, `recommends/index.html`) with
+  inline CSS and JS. No build step; right for a tiny static site on GitHub Pages
+  (deployed with `path: .`). Shared rules are duplicated by hand, so a change to
+  one page's shared CSS or JS must be made in the other.
+- Bricolage Grotesque is self-hosted from `/assets/fonts/` (the portfolio's latin
+  file), preloaded; no third-party font origin.
+- Theme changes snap as one; there is no cross-fade between themes.
 - Light theme default; dark theme opt-in via a persisted toggle, with FOUC prevention.
 - Flat. Hairline `--rule` borders and `--paper-soft` fills separate surfaces; no
   decorative shadows, no grain, no glow.
@@ -75,7 +81,7 @@ Identical to the portfolio: one warm-amber brand hue plus warm-tinted neutrals, 
 emphasis comes from weight, scale, and rule lines.
 
 - **Brand** `oklch(53% 0.14 50)` (light) / `oklch(75% 0.13 55)` (dark): links on
-  hover, the role line, the project arrow, chapter mark, focus ring.
+  hover, the role line, the project arrow, group labels, focus ring.
 - **Paper / Paper Soft / Rule:** page background, sunken sections, hairlines.
 - **Ink / Ink Soft:** body text and headings / secondary text.
 
@@ -94,7 +100,7 @@ optical sizing, with tight negative tracking on display sizes.
 - **Headline** (600, clamp ~2.25–3.25rem): section heading ("Projects").
 - **Title** (600, ~1.4–1.9rem): project name.
 - **Body / Lede** (400, line-height 1.5–1.6): paragraph and lede copy.
-- **Label** (600, 0.75rem, uppercase, tracked): chapter mark numeral.
+- **Label** (600, 0.75rem, uppercase, tracked): group labels.
 
 Carried-over copy rules: **One Voice**, **No-Repeat** (no section intro restates its
 heading), **No-Em-Dash**.
@@ -108,16 +114,30 @@ the page scrolls past a threshold.
 ## 5. Components
 
 - **Header:** fixed top, `--paper` background, transparent bottom border that becomes
-  `--rule` once scrolled; wordmark fades in on scroll; theme toggle; skip link.
+  `--rule` once scrolled; wordmark fades in on scroll (always visible on subpages);
+  theme toggle; skip link. The toggle's label names the action ("Switch to dark
+  theme"); it carries no `aria-pressed`. `theme-color` metas hold the resolved sRGB
+  of `--paper` and follow the toggle.
 - **Hero:** type-led, asymmetric, staggered entrance. Name + role line + lede + a
-  utility row of profile links (GitHub, LinkedIn) using inline SVG icons.
-- **Projects:** editorial list (`projects__row--featured` two-column grid on desktop:
-  title/tech left, description right), hairline dividers, title link with a
-  hover-revealed arrow, tech as `·`-separated text. No cards, no chips, no glow.
-- **Chapter mark:** small uppercase tracked numeral with a trailing brand rule,
-  punctuating the Projects section. Used once, deliberately, not as per-section grammar.
-- **Footer:** editorial colophon. Hairline rule, wordmark + copyright, profile links,
-  a typeface/stack credit line.
+  utility row of profile links (GitHub, LinkedIn, Sponsor) using inline SVG icons.
+- **Projects:** editorial list (two-column grid on desktop: title/tech left,
+  description right), hairline dividers, whole row is the link target, tech as
+  `·`-separated text. Hover (4% brand tint, brand title, arrow) is gated to
+  `(hover: hover)`. The arrow is `→` for same-tab links and `↗` for links that open
+  a new tab. No cards, no chips, no glow.
+- **Group labels:** small uppercase tracked brand labels ("Try it now", "More")
+  split the list, mirroring `.projects__eyebrow` in the portfolio.
+- **Compact list:** the "More" group. Two columns from 640px, smaller title and
+  copy, no dividers.
+- **Footer:** editorial colophon. Hairline rule, signature wordmark (inline SVG,
+  pen-sweep reveal on first view, static under reduced motion and in print) +
+  copyright, then a typeface and source credit line.
+- **Recommendations page (`/recommends/`):** same header, hero, and footer. Each
+  row is a service name link with `↗`, a category, a pill "Referral link" badge
+  (`--brand-soft` fill, `--brand-deep` text), a description, and an optional perk
+  line. Closes with a bordered sponsor link (4px radius).
+- **Hit areas:** text links that stand alone (header wordmark, recommendation
+  names) extend to 44px with an invisible `::after`, without changing their box.
 
 ## 6. Do's and Don'ts
 
@@ -134,6 +154,7 @@ the page scrolls past a threshold.
 - **Don't** reintroduce the grain overlay, hover glow gradients, oversized serif
   numerals, or card grid from the previous version.
 - **Don't** add a second brand hue, a second typeface, or gradient text.
-- **Don't** add an eyebrow kicker above every section; the chapter mark is used once.
+- **Don't** put an eyebrow kicker above a heading. The portfolio's chapter mark is not
+  used here; the only small labels are the group labels inside the project list.
 - **Don't** let the page read as a thin AdSense doorway: each project carries a real,
   specific description.
