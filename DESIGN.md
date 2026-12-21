@@ -63,7 +63,7 @@ rather than a resume.
 - Self-contained HTML pages (`index.html`, `recommends/index.html`, `bake-my-day/`) with
   inline CSS and JS. No build step; right for a tiny static site on GitHub Pages
   (deployed with `path: .`). Shared rules are duplicated by hand, so a change to
-  one page's shared CSS or JS must be made in the other.
+  one page's shared CSS or JS must be made in the others.
 - Bricolage Grotesque is self-hosted from `/assets/fonts/` (the portfolio's latin
   file), preloaded; no third-party font origin.
 - Theme changes snap as one; there is no cross-fade between themes.

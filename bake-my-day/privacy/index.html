@@ -179,18 +179,6 @@
         border-radius: 2px;
       }
 
-      .visually-hidden {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        margin: -1px;
-        padding: 0;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        white-space: nowrap;
-        border: 0;
-      }
-
       /* ── Header ──────────────────────────────────────────────────────── */
       .site-header {
         position: fixed;
@@ -253,7 +241,7 @@
 
       /* 44px hit area on a text link without changing its box. */
       .site-header__wordmark::after,
-      .rec-name::after {
+      .policy-hero__back::after {
         content: "";
         position: absolute;
         inset: -0.625rem 0;
@@ -323,12 +311,6 @@
         font-weight: 500;
         color: var(--ink-soft);
         transition: color 220ms var(--ease);
-      }
-
-      .policy-hero__back::after {
-        content: "";
-        position: absolute;
-        inset: -0.625rem 0;
       }
 
       .policy-hero__back:hover,
@@ -416,23 +398,10 @@
         font-weight: 600;
       }
 
+      /* Underline recipe shared with .site-footer__link (see Footer). */
       .policy__body a {
-        color: var(--ink);
         font-weight: 500;
-        text-decoration: underline;
-        text-decoration-color: var(--rule);
-        text-underline-offset: 3px;
-        text-decoration-thickness: 1px;
         overflow-wrap: anywhere;
-        transition:
-          color 220ms var(--ease),
-          text-decoration-color 220ms var(--ease);
-      }
-
-      .policy__body a:hover,
-      .policy__body a:focus-visible {
-        color: var(--brand);
-        text-decoration-color: var(--brand);
       }
 
       /* ── Footer ──────────────────────────────────────────────────────── */
@@ -502,7 +471,8 @@
         text-wrap: pretty;
       }
 
-      .site-footer__link {
+      .site-footer__link,
+      .policy__body a {
         color: var(--ink);
         text-decoration: underline;
         text-decoration-color: var(--rule);
@@ -514,7 +484,9 @@
       }
 
       .site-footer__link:hover,
-      .site-footer__link:focus-visible {
+      .site-footer__link:focus-visible,
+      .policy__body a:hover,
+      .policy__body a:focus-visible {
         color: var(--brand);
         text-decoration-color: var(--brand);
       }
@@ -532,18 +504,15 @@
       }
 
       @media (prefers-reduced-motion: no-preference) {
-        .app-hero__text > *,
         .policy-hero > * {
           opacity: 0;
           transform: translateY(14px);
           animation: hero-enter 700ms var(--ease) forwards;
         }
 
-        .app-hero__text > :nth-child(2),
         .policy-hero > :nth-child(2) {
           animation-delay: 60ms;
         }
-        .app-hero__text > :nth-child(n + 3),
         .policy-hero > :nth-child(n + 3) {
           animation-delay: 160ms;
         }
@@ -678,8 +647,7 @@
 
           <h2>Children's privacy</h2>
           <p>
-            Bake My Day is designed for children and made for the App Store's Kids
-            category. Because it collects no personal information from anyone, it
+            Bake My Day is built for the App Store's Kids category. Because it collects no personal information from anyone, it
             collects none from children under 13 and has nothing to disclose, sell or
             share. It meets Apple's Kids category rules: no third-party analytics or
             advertising, and a parental gate before anything leaves the app.
@@ -687,7 +655,7 @@
 
           <h2>Deleting your child's data</h2>
           <p>
-            Everything lives on the device, so you are in full control. To clear
+            Everything lives on the device. To clear
             progress and cake photos, open Settings in the game (the gear on the title
             screen) and press and hold <strong>Reset Progress</strong>. To delete
             single cakes, press and hold the trash button in the Gallery. Deleting the
