@@ -60,7 +60,7 @@ rather than a resume.
 **Key characteristics:**
 
 - Brand register. The page IS the product.
-- Two self-contained HTML pages (`index.html`, `recommends/index.html`) with
+- Self-contained HTML pages (`index.html`, `recommends/index.html`, `bake-my-day/`) with
   inline CSS and JS. No build step; right for a tiny static site on GitHub Pages
   (deployed with `path: .`). Shared rules are duplicated by hand, so a change to
   one page's shared CSS or JS must be made in the other.
@@ -136,6 +136,14 @@ the page scrolls past a threshold.
   row is a service name link with `↗`, a category, a pill "Referral link" badge
   (`--brand-soft` fill, `--brand-deep` text), a description, and an optional perk
   line. Closes with a bordered sponsor link (4px radius).
+- **Bake My Day pages (`/bake-my-day/`, `/bake-my-day/privacy/`):** the App Store
+  product/support page and the app's privacy policy. Same header, tokens and footer,
+  but **no AdSense and nothing third-party** (their CSP allows only `'self'`),
+  because their readers are parents of young children. The product page leads
+  with the app icon and title, a row of `dt`/`dd` facts, and game screenshots
+  (`.screen`: WebP, rounded, hairline outline, no shadow) in an editorial step
+  list. The privacy page is a single 42rem reading column with a `--brand-soft`
+  summary box. Built from the recommends page's shared head, header and footer.
 - **Hit areas:** text links that stand alone (header wordmark, recommendation
   names) extend to 44px with an invisible `::after`, without changing their box.
 
