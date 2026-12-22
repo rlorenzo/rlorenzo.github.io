@@ -514,6 +514,10 @@
         max-width: 54rem;
       }
 
+      .section__intro + .facts-list {
+        margin-top: clamp(2rem, 4vw, 3rem);
+      }
+
       .facts-list > div {
         display: grid;
         gap: 0.35rem;
@@ -1033,6 +1037,33 @@
                 Progress lives on the device, so it comes along when you restore a new
                 iPhone or iPad from a backup of the old one.
               </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section section--soft" id="credits" aria-labelledby="credits-heading">
+        <div class="shell">
+          <h2 class="section__heading" id="credits-heading">Credits</h2>
+          <p class="section__intro">
+            Some of the game's pictures and all of its recorded sound were made
+            with AI tools.
+          </p>
+          <dl class="facts-list">
+            <div>
+              <dt>Sound effects and character voices</dt>
+              <dd>
+                Made with ElevenLabs
+                (<a class="text-link" href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a>).
+              </dd>
+            </div>
+            <div>
+              <dt>Music</dt>
+              <dd>Made with Google Flow Music.</dd>
+            </div>
+            <div>
+              <dt>Character pictures</dt>
+              <dd>Made with ChatGPT.</dd>
             </div>
           </dl>
         </div>
